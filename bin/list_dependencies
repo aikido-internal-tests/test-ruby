@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "bundler"
+
+definition = Bundler::Definition.build("Gemfile", nil, nil)
+
+puts "Pinned dependencies:"
+definition.dependencies.each do |dependency|
+  requirement = dependency.requirement.to_s
+  puts "- #{dependency.name} #{requirement}"
+end

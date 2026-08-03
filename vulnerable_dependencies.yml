@@ -1,0 +1,43 @@
+---
+purpose: "Intentionally vulnerable dependency fixture for scanner testing only."
+dependencies:
+  rails:
+    version: "5.2.0"
+    notes:
+      - "Pulls Rails components such as actionpack and railties at 5.2.0."
+      - "Affected by multiple Rails advisories fixed in later 5.2.x releases."
+    example_advisories:
+      - "CVE-2019-5420"
+      - "CVE-2022-22577"
+  rack:
+    version: "2.0.8"
+    example_advisories:
+      - "CVE-2022-44572"
+      - "CVE-2025-27610"
+      - "CVE-2026-22860"
+      - "CVE-2026-25500"
+  nokogiri:
+    version: "1.10.4"
+    example_advisories:
+      - "GHSA-pxvg-2qj5-37jq"
+      - "GHSA-9cv2-cfxc-v4v2"
+  loofah:
+    version: "2.2.3"
+    example_advisories:
+      - "GHSA-9wjq-cp2p-hrgf"
+  rails-html-sanitizer:
+    version: "1.0.4"
+    notes:
+      - "Old sanitizer version kept to make scanner output noisier."
+  sidekiq:
+    version: "6.1.3"
+    example_advisories:
+      - "CVE-2021-30151"
+  actionpack-page_caching:
+    version: "1.2.0"
+    example_advisories:
+      - "CVE-2020-8159"
+  gibbon:
+    version: "3.4.3"
+    example_advisories:
+      - "CVE-2022-27311"
