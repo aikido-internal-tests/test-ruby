@@ -46,27 +46,30 @@ GEM
       tzinfo (~> 1.1)
     arel (9.0.0)
     base64 (0.3.0)
+    bigdecimal (4.1.2)
     builder (3.3.0)
     bundler-audit (0.9.3)
       bundler (>= 1.2.0)
       thor (~> 1.0)
     concurrent-ruby (1.3.8)
-    connection_pool (2.5.5)
+    connection_pool (3.0.2)
     crass (1.0.7)
     date (3.5.1)
     erubi (1.13.1)
-    faraday (2.8.1)
-      base64
-      faraday-net_http (>= 2.0, < 3.1)
-      ruby2_keywords (>= 0.0.4)
-    faraday-net_http (3.0.2)
+    faraday (2.14.3)
+      faraday-net_http (>= 2.0, < 3.5)
+      json
+      logger
+    faraday-net_http (3.4.4)
+      net-http (~> 0.5)
     gibbon (3.4.3)
       faraday (>= 1.0)
       multi_json (>= 1.11.0)
     globalid (1.1.0)
       activesupport (>= 5.0)
-    i18n (1.14.8)
+    i18n (1.15.2)
       concurrent-ruby (~> 1.0)
+    json (2.21.2)
     logger (1.7.0)
     loofah (2.2.3)
       crass (~> 1.0.2)
@@ -84,10 +87,11 @@ GEM
       nokogiri (~> 1)
       rake
     mini_mime (1.1.5)
-    mini_portile2 (2.4.0)
-    minitest (5.25.4)
-    multi_json (1.15.0)
-    net-imap (0.3.10)
+    minitest (5.27.0)
+    multi_json (1.21.1)
+    net-http (0.9.1)
+      uri (>= 0.11.1)
+    net-imap (0.6.6)
       date
       net-protocol
     net-pop (0.1.2)
@@ -97,8 +101,23 @@ GEM
     net-smtp (0.5.1)
       net-protocol
     nio4r (2.7.5)
-    nokogiri (1.10.4)
-      mini_portile2 (~> 2.4.0)
+    nokogiri (1.16.0-aarch64-linux)
+      racc (~> 1.4)
+    nokogiri (1.16.0-arm-linux)
+      racc (~> 1.4)
+    nokogiri (1.16.0-arm64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.16.0-x86-linux)
+      racc (~> 1.4)
+    nokogiri (1.16.0-x86_64-darwin)
+      racc (~> 1.4)
+    nokogiri (1.16.0-x86_64-linux)
+      racc (~> 1.4)
+    oj (3.16.17)
+      bigdecimal (>= 3.0)
+      ostruct (>= 0.2)
+    ostruct (0.6.3)
+    racc (1.8.1)
     rack (2.0.8)
     rack-test (2.2.0)
       rack (>= 1.3)
@@ -128,11 +147,10 @@ GEM
       rake (>= 0.8.7)
       thor (>= 0.18.1, < 2.0)
     rake (13.4.2)
-    redis (5.4.1)
-      redis-client (>= 0.22.0)
+    redis (6.0.0)
+      redis-client (= 0.30.1)
     redis-client (0.30.1)
       connection_pool
-    ruby2_keywords (0.0.5)
     sidekiq (6.1.3)
       connection_pool (>= 2.2.2)
       rack (~> 2.0)
@@ -149,27 +167,103 @@ GEM
     timeout (0.6.1)
     tzinfo (1.2.11)
       thread_safe (~> 0.1)
+    uri (1.1.1)
     websocket-driver (0.8.2)
       base64
       websocket-extensions (>= 0.1.0)
     websocket-extensions (0.1.5)
 
 PLATFORMS
-  ruby
+  aarch64-linux
+  arm-linux
+  arm64-darwin
+  x86-linux
+  x86_64-darwin
+  x86_64-linux
 
 DEPENDENCIES
   actionpack-page_caching (= 1.2.0)
   bundler-audit (~> 0.9)
   gibbon (= 3.4.3)
   loofah (= 2.2.3)
-  nokogiri (= 1.10.4)
+  nokogiri (= 1.16.0)
+  oj (= 3.16.17)
   rack (= 2.0.8)
   rails (= 5.2.0)
   rails-html-sanitizer (= 1.0.4)
   sidekiq (= 6.1.3)
 
-RUBY VERSION
-   ruby 2.6.10p210
+CHECKSUMS
+  actioncable (5.2.0) sha256=a154d74692f7d46d1f213cbbbe371ef438d8592aab7b4adf5ceffe10fca02842
+  actionmailer (5.2.0) sha256=25ca25024ee6e547b4b8a94158b41f3833829cf2edff150b143327eea2aaf4c8
+  actionpack (5.2.0) sha256=2919bdb9728d20dd5d15823a60e34de9305c3b8ba75179c680faa7528c4bb681
+  actionpack-page_caching (1.2.0) sha256=34a3e6e3e16746109913d6bf03a6596620cca3c929cc00d4b112f810f9fe03ea
+  actionview (5.2.0) sha256=6b191afb972221ee6c6b6239ca30719ee73b115f94f46bae931c9cbe2b431b0c
+  activejob (5.2.0) sha256=076498a9a0f03e17963553ad2ed2ff731a12762d3f40009f95b83896b04154d7
+  activemodel (5.2.0) sha256=7aeb68240c9deaaf10961fa1fae4e69e9527ff378a5076b1ff865f2da617122c
+  activerecord (5.2.0) sha256=883a211f0bff0a42edffd18ca8983776bb637b6a510ec3942cb2f776321e6aa4
+  activestorage (5.2.0) sha256=57cd9dc782f57134e7d45f3ed313a46082a54beb26858f7bad9e5a0240af8696
+  activesupport (5.2.0) sha256=f59b08c2fa7bbb587ecf810d8510b77b30926980fef90543433480d2c3787fda
+  arel (9.0.0) sha256=60da926cea65e70817cc5a3b292c37af556b88d542276ec6332e983c2be567ca
+  base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
+  bigdecimal (4.1.2) sha256=53d217666027eab4280346fba98e7d5b66baaae1b9c3c1c0ffe89d48188a3fbd
+  builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f
+  bundler (4.0.19) sha256=b48056e4c77fb3853cc47775b5447ede44aaa4f53c32f168014ab4fe86587d47
+  bundler-audit (0.9.3) sha256=81c8766c71e47d0d28a0f98c7eed028539f21a6ea3cd8f685eb6f42333c9b4e9
+  concurrent-ruby (1.3.8) sha256=b2f1be836e968ccc78ccfce277ea79c72a88633f22306782c16ff23fb415d1e1
+  connection_pool (3.0.2) sha256=33fff5ba71a12d2aa26cb72b1db8bba2a1a01823559fb01d29eb74c286e62e0a
+  crass (1.0.7) sha256=94868719948664c89ddcaf0a37c65048413dfcb1c869470a5f7a7ceb5390b295
+  date (3.5.1) sha256=750d06384d7b9c15d562c76291407d89e368dda4d4fff957eb94962d325a0dc0
+  erubi (1.13.1) sha256=a082103b0885dbc5ecf1172fede897f9ebdb745a4b97a5e8dc63953db1ee4ad9
+  faraday (2.14.3) sha256=1882247e6766615c8220b4392bf1d27f6ebb63d8e28267587cef1fb0bf37f278
+  faraday-net_http (3.4.4) sha256=0e78af151747ed1b00f33e25973b4bc220d7f16c00c39676817c8b12331eb588
+  gibbon (3.4.3) sha256=feadcebaabf597631d5d70e9cacf8ae572fe42aa8a5d3c88306b8a390f2be7e5
+  globalid (1.1.0) sha256=b337e1746f0c8cb0a6c918234b03a1ddeb4966206ce288fbb57779f59b2d154f
+  i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
+  json (2.21.2) sha256=1f1d3b7cf2b3ba1a69beca0bb6db13d5438b80bff3cd54cdaaa620b9b07c1c6a
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
+  loofah (2.2.3) sha256=4f6ab88add09ed2578706a4f0ee3f9a844ee5520697751236852c93e468b9ab1
+  mail (2.9.1) sha256=06574eca475253d6c18145dd70af80d0eb970182d55053497c5f4d797ea160e8
+  marcel (0.3.3) sha256=5d4febf27075117b97ef25bd59eb539357e1133dc13dc5bfe174a3e75995abdb
+  method_source (1.1.0) sha256=181301c9c45b731b4769bc81e8860e72f9161ad7d66dd99103c9ab84f560f5c5
+  mimemagic (0.3.10) sha256=814063559bfe9523cdf287722a0e84fd673aec03b79a9dac9e170b11924d1533
+  mini_mime (1.1.5) sha256=8681b7e2e4215f2a159f9400b5816d85e9d8c6c6b491e96a12797e798f8bccef
+  minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
+  multi_json (1.21.1) sha256=e6126a31808e3b4d19f483c775ceac34df190dffa62adfb63a165ee14ba68080
+  net-http (0.9.1) sha256=25ba0b67c63e89df626ed8fac771d0ad24ad151a858af2cc8e6a716ca4336996
+  net-imap (0.6.6) sha256=96aa4ee50df3060203e649efc341f53480b791d49e150f2fdebf68beb141a8df
+  net-pop (0.1.2) sha256=848b4e982013c15b2f0382792268763b748cce91c9e91e36b0f27ed26420dff3
+  net-protocol (0.2.2) sha256=aa73e0cba6a125369de9837b8d8ef82a61849360eba0521900e2c3713aa162a8
+  net-smtp (0.5.1) sha256=ed96a0af63c524fceb4b29b0d352195c30d82dd916a42f03c62a3a70e5b70736
+  nio4r (2.7.5) sha256=6c90168e48fb5f8e768419c93abb94ba2b892a1d0602cb06eef16d8b7df1dca1
+  nokogiri (1.16.0-aarch64-linux) sha256=8cd981dfd4bea4f519ceebb885cf3b422b71c059d841c039d327e73b19247f53
+  nokogiri (1.16.0-arm-linux) sha256=c68d861155c40777eee3eb4efbb375d665c8c889cebd5cd1ba32f30a8aac6c21
+  nokogiri (1.16.0-arm64-darwin) sha256=10c08f246085709790ea628b5fa031cf23dadd843e173711b335ba6287b59d0a
+  nokogiri (1.16.0-x86-linux) sha256=159107da8a35f1fc22ee5b78d70da9bda4098a3771a29beac3f727cafd5041cb
+  nokogiri (1.16.0-x86_64-darwin) sha256=237aa89b9ef6b8e014f197167677926ebc4bdb9cafb2b101399d8001fda4fa43
+  nokogiri (1.16.0-x86_64-linux) sha256=6f55093bb47e75d412138f4b9462f960d3aad96cb6b43dbe9a3de62c2d31a742
+  oj (3.16.17) sha256=a6688f666143632a1ef11a8d80c8d631b1112733c7da698ffafa4a22a8488244
+  ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
+  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+  rack (2.0.8) sha256=f98171fb30e104950abe1e9fb97c177d8bb5643dd649bc2ed837864eb596a0c5
+  rack-test (2.2.0) sha256=005a36692c306ac0b4a9350355ee080fd09ddef1148a5f8b2ac636c720f5c463
+  rails (5.2.0) sha256=035dde6374845b5a17bb2c024fb60dfe46e78a04d47cfe22c81e6c5912b51686
+  rails-dom-testing (2.3.0) sha256=8acc7953a7b911ca44588bf08737bc16719f431a1cc3091a292bca7317925c1d
+  rails-html-sanitizer (1.0.4) sha256=99cbc3d267856f6731663e654140be298393b1ee966027efab5dbcd44ade67bf
+  railties (5.2.0) sha256=af6c004460faf3f66a4b5135b383388a52d1f7460b49ba0b8b6fc17c4b3940d0
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  redis (6.0.0) sha256=de71c10edd106986b759ec7ecdd08b63b9c0ee7414a0d0c1da73d31ba2bccda6
+  redis-client (0.30.1) sha256=5151bc5c7bbfe48623732cdae3b900d8a22dc691cc7cdfacfb351ac55116522d
+  sidekiq (6.1.3) sha256=7a6b0a384aa6742c199f97716bd3a8547c046535bee618fb29909dcd9a2c2947
+  sprockets (4.1.1) sha256=68b10b0e574fc2a080e4779d025bf39bc7a20bc8659e32f827cccce9581348e2
+  sprockets-rails (3.4.2) sha256=36d6327757ccf7460a00d1d52b2d5ef0019a4670503046a129fa1fb1300931ad
+  thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
+  thread_safe (0.3.6) sha256=9ed7072821b51c57e8d6b7011a8e282e25aeea3a4065eab326e43f66f063b05a
+  timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
+  tzinfo (1.2.11) sha256=6501f6a12175ca0243118b83f7c7c2b7978aaec7a0980550a124d007ad6361b6
+  uri (1.1.1) sha256=379fa58d27ffb1387eaada68c749d1426738bd0f654d812fcc07e7568f5c57c6
+  websocket-driver (0.8.2) sha256=97c556b019bf3410b4961002ac501621e9322d3f8a7bc02161a09301cc4c4146
+  websocket-extensions (0.1.5) sha256=1c6ba63092cda343eb53fc657110c71c754c56484aad42578495227d717a8241
 
 BUNDLED WITH
-   1.17.2
+  4.0.19
